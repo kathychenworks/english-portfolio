@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kathy Chen — Writer · Documentary Filmmaker · Translator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FAF9F6'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%231C1C1A'%3EK%3C/text%3E%3C/svg%3E">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Georgia&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF9F6;--ink:#1C1C1A;--sub:#8A867E;--line:#E2DFD8;--accent:#8A3B2C;
+    --serif:Georgia,"Times New Roman","Noto Serif",serif;
+    --sans:"Noto Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 26px;}
+  .view{display:none;}
+  .view.active{display:block;}
+  a{color:inherit;text-decoration:none;}
+
+  /* ===== Home ===== */
+  #view-home{padding:60px 0 40px;}
+  .en{font-size:10px;letter-spacing:.32em;color:var(--sub);text-transform:uppercase;margin-bottom:24px;}
+  .name{font-family:var(--sans);font-size:26px;font-weight:500;letter-spacing:.18em;line-height:1.2;display:inline-flex;align-items:center;position:relative;}
+  .name-icon{width:30px;height:auto;margin-right:14px;mix-blend-mode:multiply;}
+  .tagline{margin-top:14px;font-size:12px;letter-spacing:.18em;color:var(--sub);text-transform:uppercase;}
+  .idx-icon{width:24px;height:auto;margin-right:12px;vertical-align:-3px;mix-blend-mode:multiply;}
+  .name:hover{color:var(--accent);}
+  .index{margin-top:48px;border-top:1px solid var(--line);}
+  .idx-item{display:flex;align-items:center;justify-content:flex-start;gap:16px;padding:22px 2px;border-bottom:1px solid var(--line);transition:background .2s;}
+  .idx-item:hover{background:#F2F0EA;}
+  .idx-no{font-family:var(--serif);font-size:10px;color:var(--accent);}
+  .idx-title{font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:.08em;}
+  .idx-item:hover .idx-title{color:var(--accent);}
+  .idx-caret{color:var(--line);font-size:11px;margin-left:auto;}
+
+  /* ===== Sub pages ===== */
+  .sub{padding:40px 0 56px;}
+  .back{display:inline-block;font-size:10px;color:var(--sub);letter-spacing:.06em;padding-bottom:2px;border-bottom:1px solid var(--line);margin-bottom:30px;}
+  .back:hover{color:var(--accent);border-color:var(--accent);}
+  .sub-head .no{font-family:var(--serif);font-size:10px;color:var(--accent);}
+  .sub-head h2{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:.06em;margin-top:3px;}
+  .sub-head .desc{font-size:11px;color:var(--sub);margin-top:8px;}
+
+  /* About */
+  .about-layout{display:flex;gap:28px;margin-top:10px;}
+  .about-portrait{flex:0 0 200px;}
+  .about-portrait img{display:block;width:100%;border-radius:4px;box-shadow:0 2px 14px rgba(28,28,26,.1);}
+  .about-text{flex:1;min-width:0;}
+  .about-text p{font-size:13px;line-height:2;margin-bottom:14px;}
+  .about-quote{font-family:var(--serif);font-size:14px;line-height:1.9;margin:22px 0 6px;}
+  .about-tags{margin-top:26px;text-align:center;font-size:11px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase;}
+
+  /* Offer blocks */
+  .offer-list{margin-top:26px;border-top:1px solid var(--line);}
+  .offer-block{padding:22px 2px;border-bottom:1px solid var(--line);}
+  .offer-block h3{font-family:var(--serif);font-size:15px;font-weight:400;letter-spacing:.04em;color:var(--ink);}
+  .offer-block p{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.9;max-width:560px;}
+  .offer-block p.lead{color:var(--ink);}
+  .offer-tags{margin-top:26px;text-align:center;font-size:11px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase;}
+
+  /* Work expandable categories */
+  .cat-list{list-style:none;margin-top:28px;border-top:1px solid var(--line);}
+  .cat{border-bottom:1px solid var(--line);}
+  .cat-head{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;padding:16px 2px;background:transparent;border:none;cursor:pointer;text-align:left;font-family:var(--sans);}
+  .cat-head:hover .ct-title{color:var(--accent);}
+  .ct-left{display:inline-flex;align-items:baseline;gap:10px;}
+  .ct-idx{font-family:var(--serif);font-size:10px;color:var(--line);}
+  .ct-title{font-family:var(--serif);font-size:13px;letter-spacing:.03em;transition:color .15s;}
+  .ct-caret{color:var(--line);font-size:10px;margin-left:auto;transition:transform .25s,color .25s;}
+  .cat.open .ct-caret{transform:rotate(90deg);color:var(--accent);}
+  .cat-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s;overflow:hidden;}
+  .cat.open .cat-body{grid-template-rows:1fr;}
+  .cat-inner{overflow:hidden;padding:0 2px;}
+
+  .work-item{padding:16px 0;border-bottom:1px dashed var(--line);}
+  .work-item:last-child{border-bottom:none;}
+  .work-title{font-family:var(--serif);font-size:13.5px;font-weight:400;letter-spacing:.02em;}
+  .work-meta{font-size:11px;color:var(--sub);margin-top:4px;}
+  .work-desc{font-size:12.5px;color:var(--ink);margin-top:8px;line-height:1.9;max-width:600px;}
+  .work-desc p{margin:0 0 8px;}
+  .work-desc p:last-child{margin:0;}
+  .work-link{display:inline-block;margin-top:8px;font-size:11px;color:var(--accent);border-bottom:1px solid var(--accent);}
+
+  /* Media rows */
+  .media-row{margin-top:24px;}
+  .media-row .fig{margin-bottom:14px;}
+  .media-row img{display:block;max-width:220px;box-shadow:0 2px 14px rgba(28,28,26,.1);}
+  .media-title{font-family:var(--serif);font-size:14px;font-weight:400;letter-spacing:.03em;}
+  .media-desc{font-size:12px;color:var(--sub);margin:10px 0 0;max-width:560px;line-height:1.9;}
+  .scene-grid{display:grid;grid-template-columns:repeat(2,180px);gap:16px;margin-top:16px;}
+  .scene-grid img{display:block;width:100%;max-width:180px;border-radius:4px;box-shadow:0 2px 14px rgba(28,28,26,.1);}
+  .media-img-link{display:inline-block;}
+  .media-img-link img{transition:transform .15s,box-shadow .15s;}
+  .media-img-link:hover img{transform:scale(1.02);box-shadow:0 3px 18px rgba(28,28,26,.2);}
+  .cover-img{display:block;max-width:180px;border-radius:4px;box-shadow:0 2px 14px rgba(28,28,26,.1);margin-bottom:14px;}
+  .poster-img{display:block;max-width:180px;border-radius:4px;box-shadow:0 2px 14px rgba(28,28,26,.1);margin-bottom:14px;}
+  .dest-img{display:block;width:100%;max-width:560px;border-radius:4px;box-shadow:0 2px 14px rgba(28,28,26,.1);margin-bottom:10px;}
+  .award-logo{width:64px;flex:0 0 64px;border-radius:4px;}
+  .award-row{align-items:center;gap:14px;}
+
+  /* Award */
+  .award-list{margin-top:26px;border-top:1px solid var(--line);}
+  .award-item{padding:22px 2px;border-bottom:1px solid var(--line);}
+  .award-item h3{font-family:var(--serif);font-size:15px;font-weight:400;letter-spacing:.04em;}
+  .award-row{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px;}
+  .award-row:last-child{border-bottom:none;}
+  .award-festival{flex:0 0 220px;color:var(--sub);}
+  .award-result{min-width:0;}
+  .award-result.win{color:var(--accent);}
+
+  /* Contact form */
+  .contact-lead{font-size:13px;line-height:2;color:var(--ink);max-width:600px;margin:10px 0 28px;}
+  form{display:grid;gap:16px;max-width:600px;}
+  .row-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font-family:var(--sans);font-size:13px;color:var(--ink);}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);}
+  textarea{min-height:170px;resize:vertical;}
+  ::placeholder{color:#B9B5AC;}
+  button[type="submit"]{width:fit-content;padding:12px 26px;border:none;background:var(--ink);color:#fff;border-radius:6px;cursor:pointer;font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:opacity .2s;}
+  button[type="submit"]:hover{opacity:.85;}
+
+  @media (max-width:560px){
+    #view-home{padding:44px 0 30px;}
+    .name{font-size:25px;}
+    .about-layout{flex-direction:column;}
+    .about-portrait{flex:0 0 auto;max-width:220px;}
+    .row-two{grid-template-columns:1fr;}
+    .scene-grid{grid-template-columns:1fr;}
+    .media-row img{max-width:100%;}
+    .award-row{flex-direction:column;gap:2px;}
+    .award-festival{flex:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== View: Home ===== -->
+<div class="view active" id="view-home">
+  <div class="wrap">
+    <h1 class="name">KATHY CHEN</h1>
+    <div class="tagline">Writer ｜ Documentary Filmmaker ｜ Translator</div>
+    <nav class="index">
+      <a class="idx-item" href="#/about" onclick="return show('about')">
+        <img class="idx-icon" src="assets/icon-about.png" alt=""><span class="idx-no">01</span><span class="idx-title">ABOUT</span><span class="idx-caret">→</span>
+      </a>
+      <a class="idx-item" href="#/offer" onclick="return show('offer')">
+        <img class="idx-icon" src="assets/icon-offer.jpg" alt=""><span class="idx-no">02</span><span class="idx-title">OFFER</span><span class="idx-caret">→</span>
+      </a>
+      <a class="idx-item" href="#/work" onclick="return show('work')">
+        <img class="idx-icon" src="assets/icon-work.png" alt=""><span class="idx-no">03</span><span class="idx-title">WORK</span><span class="idx-caret">→</span>
+      </a>
+      <a class="idx-item" href="#/award" onclick="return show('award')">
+        <img class="idx-icon" src="assets/icon-award.jpg" alt=""><span class="idx-no">04</span><span class="idx-title">AWARD</span><span class="idx-caret">→</span>
+      </a>
+      <a class="idx-item" href="#/contact" onclick="return show('contact')">
+        <img class="idx-icon" src="assets/icon-contact.jpg" alt=""><span class="idx-no">05</span><span class="idx-title">CONTACT</span><span class="idx-caret">→</span>
+      </a>
+    </nav>
+  </div>
+</div>
+
+<!-- ===== View: About ===== -->
+<div class="view" id="view-about">
+  <div class="wrap sub">
+    <a class="back" href="#/" onclick="return show('home')">← Back</a>
+    <div class="sub-head"><span class="no">01</span><h2>ABOUT</h2></div>
+    <div class="about-layout">
+      <div class="about-portrait"><img src="assets/about-portrait.jpg" alt="Portrait of Kathy Chen"></div>
+      <div class="about-text">
+        <p>Kathy Chen is a writer, documentary filmmaker and translator based in Beijing.</p>
+        <p>She began her career in television, working as a reporter and documentary filmmaker for a decade.</p>
+        <p>Then she jumped into tourism, working with international tourism organizations including Tourism Ireland and Choose Chicago as a media representative, promoting destinations to Chinese audiences.</p>
+        <p>Now, she is a word doer. She writes about places, people, emotions, culture, conflicts, trauma, and love.</p>
+        <div class="about-quote">
+          <p>The world is big.</p>
+          <p>Be open to it.</p>
+          <p>Because life is one ride.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-tags">Journalism ｜ Publishing ｜ Tourism ｜ International Communication</div>
+  </div>
+</div>
+
+<!-- ===== View: Offer ===== -->
+<div class="view" id="view-offer">
+  <div class="wrap sub">
+    <a class="back" href="#/" onclick="return show('home')">← Back</a>
+    <div class="sub-head"><span class="no">02</span><h2>OFFER</h2></div>
+    <div class="offer-list">
+      <div class="offer-block">
+        <h3>Writing</h3>
+        <p class="lead">A media perspective and a finger on the pulse of current trends to craft press releases, features, and articles.</p>
+        <p>Making your voice heard around the world.</p>
+      </div>
+      <div class="offer-block">
+        <h3>Video</h3>
+        <p class="lead">Producing documentary films, brand videos, destination films, interviews, and video scripts.</p>
+        <p>Bringing your stories to life on screen.</p>
+      </div>
+      <div class="offer-block">
+        <h3>Brand Communication</h3>
+        <p class="lead">Brand positioning, brand messaging, creative concepts, content strategy, and international PR.</p>
+        <p>Be your rearview mirror to reveal what you may not see and help the world remember you.</p>
+      </div>
+      <div class="offer-block">
+        <h3>Stories</h3>
+        <p class="lead">Personal stories.</p>
+        <p>Writing the tears left unshed, the love left unspoken.</p>
+      </div>
+    </div>
+    <div class="offer-tags">Journalistic edge ｜ Media perspective ｜ In-depth analysis ｜ Literary storytelling</div>
+  </div>
+</div>
+
+<!-- ===== View: Work ===== -->
+<div class="view" id="view-work">
+  <div class="wrap sub">
+    <a class="back" href="#/" onclick="return show('home')">← Back</a>
+    <div class="sub-head"><span class="no">03</span><h2>WORK</h2></div>
+    <ul class="cat-list">
+
+      <li class="cat" id="cat-0">
+        <button class="cat-head" onclick="toggleCat(0)" aria-expanded="false">
+          <span class="ct-left"><span class="ct-idx">01</span><span class="ct-title">Story | Screenplay</span></span>
+          <span class="ct-caret">▸</span>
+        </button>
+        <div class="cat-body"><div class="cat-inner">
+          <div class="work-item">
+            <div class="work-title">Unconditional Love</div>
+            <div class="work-desc"><p>A therapist's perfect life overturns when she finds her 5-year-old adopted son's biological father is her husband. She starts to investigate the truth, and steps on a heart-racing journey of self-discovery.</p></div>
+          </div>
+          <div class="work-item">
+            <div class="work-title">A Bandage Who is Afraid of Wounds</div>
+            <div class="work-desc"><p>A bandage who is afraid of wounds decides to embrace a wound on the last day of validity.</p></div>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="cat" id="cat-1">
+        <button class="cat-head" onclick="toggleCat(1)" aria-expanded="false">
+          <span class="ct-left"><span class="ct-idx">02</span><span class="ct-title">Copywriting</span></span>
+          <span class="ct-caret">▸</span>
+        </button>
+        <div class="cat-body"><div class="cat-inner">
+          <div class="work-item">
+            <div class="work-title">Scene</div>
+            <div class="work-desc"><p>An ongoing visual writing project exploring places, people, and feelings through simple scenes.</p></div>
+            <div class="scene-grid">
+              <img src="assets/scene1.jpg" alt="Scene 1">
+              <img src="assets/scene2.jpg" alt="Scene 2">
+              <img src="assets/scene3.jpg" alt="Scene 3">
+              <img src="assets/scene4.jpg" alt="Scene 4">
+            </div>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="cat" id="cat-2">
+        <button class="cat-head" onclick="toggleCat(2)" aria-expanded="false">
+          <span class="ct-left"><span class="ct-idx">03</span><span class="ct-title">Translation</span></span>
+          <span class="ct-caret">▸</span>
+        </button>
+        <div class="cat-body"><div class="cat-inner">
+          <div class="work-item">
+            <div class="fig"><img class="cover-img" src="assets/translation-cover.png" alt="Self-Love Workbook for Women book cover"></div>
+            <div class="work-title">Self-Love Workbook for Women</div>
+            <div class="work-meta">By Megan Logan (US), Translated by Kathy Chen · Published by Posts &amp; Telecom Press</div>
+            <div class="work-desc"><p>A book that teaches you how to love yourself. Designed for bite-sized reading, it is short and punchy and can bring unexpected changes in just 5 minutes.</p></div>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="cat" id="cat-3">
+        <button class="cat-head" onclick="toggleCat(3)" aria-expanded="false">
+          <span class="ct-left"><span class="ct-idx">04</span><span class="ct-title">Documentary</span></span>
+          <span class="ct-caret">▸</span>
+        </button>
+        <div class="cat-body"><div class="cat-inner">
+          <div class="work-item">
+            <a class="media-img-link" href="http://share.fengshows.cn/video.html?id=5922ff2c-cfd7-448b-b21b-35e388cabcf6&amp;channelID=r06&amp;time=1770081073.871547" target="_blank" rel="noopener">
+              <img class="poster-img" src="assets/documentary-poster.png" alt="We &amp; Them (Pets) documentary poster">
+            </a>
+            <div class="work-title">We &amp; Them (Pets)</div>
+            <div class="work-meta">Director: Kathy Chen · Presented by Phoenix TV Hong Kong</div>
+            <div class="work-desc"><p>A touching story of an owner and their pet who are both battling cancer, caring for and accompanying each other.</p></div>
+          </div>
+        </div></div>
+      </li>
+
+      <li class="cat" id="cat-4">
+        <button class="cat-head" onclick="toggleCat(4)" aria-expanded="false">
+          <span class="ct-left"><span class="ct-idx">05</span><span class="ct-title">Destination | Cross-culture</span></span>
+          <span class="ct-caret">▸</span>
+        </button>
+        <div class="cat-body"><div class="cat-inner">
+          <div class="work-item">
+            <img class="dest-img" src="assets/dest-ireland-pm.png" alt="The then Irish Prime Minister Enda Kenny visit to China">
+            <div class="work-desc"><p>The then Irish Prime Minister Enda Kenny visited China, announcing the continuation of the short-stay visa waiver programme for Chinese tourists.</p></div>
+          </div>
+          <div class="work-item">
+            <img class="dest-img" src="assets/dest-chicago-mayor.png" alt="The then Chicago Mayor Rahm Emanuel visit to China">
+            <div class="work-desc"><p>The then Chicago Mayor Rahm Emanuel's visit to China — meeting with Shao Qiwei, then Director of the China National Tourism Administration.</p></div>
+          </div>
+          <div class="work-item">
+            <img class="dest-img" src="assets/dest-ireland-trip.png" alt="Media familiarization trip to promote food and golf of Ireland">
+            <div class="work-desc"><p>Media familiarization trip to promote food and golf of Ireland.</p></div>
+          </div>
+          <div class="work-item">
+            <img class="cover-img" src="assets/dest-chicago-film.png" alt="Chicago Filming Project, Qin Lan feature shoot with Voyage magazine">
+            <div class="work-desc"><p>Chicago Filming Project: Chinese actress Qin Lan's Chicago feature shoot with Travel Magazine, Voyage.</p></div>
+          </div>
+          <div class="work-item">
+            <img class="dest-img" src="assets/dest-social-newsletter.png" alt="Feature, Social Media & Newsletter">
+            <div class="work-desc"><p>Feature, Social Media &amp; Newsletter.</p></div>
+          </div>
+        </div></div>
+      </li>
+
+    </ul>
+  </div>
+</div>
+
+<!-- ===== View: Award ===== -->
+<div class="view" id="view-award">
+  <div class="wrap sub">
+    <a class="back" href="#/" onclick="return show('home')">← Back</a>
+    <div class="sub-head"><span class="no">04</span><h2>AWARD</h2></div>
+    <div class="award-list">
+      <div class="award-item">
+        <h3>Unconditional Love</h3>
+        <div class="award-row">
+          <img class="award-logo" src="assets/award-london.png" alt="Best Script Award London logo">
+          <span class="award-festival">Best Script Award London</span>
+          <span class="award-result win">Best Asian script – Winner</span>
+        </div>
+        <div class="award-row">
+          <img class="award-logo" src="assets/award-taranto.png" alt="Taranto International Women Film Festival logo">
+          <span class="award-festival">Taranto International Women Film Festival</span>
+          <span class="award-result">Best Undeveloped Script – Nominee</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== View: Contact ===== -->
+<div class="view" id="view-contact">
+  <div class="wrap sub">
+    <a class="back" href="#/" onclick="return show('home')">← Back</a>
+    <div class="sub-head"><span class="no">05</span><h2>CONTACT</h2></div>
+    <p class="contact-lead">Let's start a conversation. Whether you have a story that needs to be told, a brand that needs to be seen, or a project that needs a global voice, reach out below.</p>
+
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="36826ab1-fbf9-4c31-b7a5-329846175045">
+
+      <div class="row-two">
+        <input type="text" name="First_Name" required placeholder="First Name *">
+        <input type="text" name="Second_Name" placeholder="Second Name">
+      </div>
+
+      <input type="email" name="Email" required placeholder="Email *">
+      <input type="text" name="Subject" placeholder="What's on your mind? (e.g., Press release, Brand PR, Storytelling)">
+      <textarea name="Message" required placeholder="Your project or the story you want to share..."></textarea>
+
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ===== Work categories expand ===== */
+window.toggleCat = i => {
+  const el = document.getElementById('cat-'+i);
+  const open = el.classList.toggle('open');
+  el.querySelector('.cat-head').setAttribute('aria-expanded', open);
+};
+
+/* ===== View routing ===== */
+const views = ['home','about','offer','work','award','contact'];
+function show(id){
+  if(!views.includes(id)) id = 'home';
+  views.forEach(v=>document.getElementById('view-'+v).classList.toggle('active', v===id));
+  window.scrollTo(0,0);
+  return false;
+}
+window.show = show;
+function route(){ show(location.hash.replace('#/','') || 'home'); }
+window.addEventListener('hashchange', route);
+route();
+
+/* ===== Contact form (Web3Forms) ===== */
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', async function(e){
+  e.preventDefault();
+  const formData = new FormData(form);
+  try {
+    const res = await fetch(form.action, { method: form.method, body: formData });
+    const result = await res.json();
+    if (result.success) {
+      alert("Thank you! Your message has been sent.");
+      form.reset();
+    } else {
+      alert("Something went wrong, please try again.");
+    }
+  } catch (err) {
+    alert("Something went wrong, please try again.");
+  }
+});
+</script>
+</body>
+</html>
