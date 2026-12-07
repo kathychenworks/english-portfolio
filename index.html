@@ -121,6 +121,14 @@
   button[type="submit"]{width:fit-content;padding:12px 26px;border:none;background:var(--ink);color:#fff;border-radius:6px;cursor:pointer;font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:opacity .2s;}
   button[type="submit"]:hover{opacity:.85;}
 
+  /* ===== Custom modal ===== */
+  .modal-overlay{position:fixed;inset:0;background:rgba(28,28,26,.35);display:flex;align-items:center;justify-content:center;padding:26px;z-index:100;}
+  .modal-overlay[hidden]{display:none;}
+  .modal-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:36px 30px;max-width:340px;width:100%;text-align:center;box-shadow:0 8px 30px rgba(28,28,26,.18);}
+  .modal-msg{font-family:var(--sans);font-size:13px;color:var(--ink);line-height:1.8;}
+  .modal-close{margin-top:22px;padding:10px 26px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s;}
+  .modal-close:hover{background:var(--ink);color:#fff;}
+
   @media (max-width:560px){
     #view-home{padding:44px 0 30px;}
     .name{font-size:25px;}
@@ -370,6 +378,14 @@
   </div>
 </div>
 
+<!-- ===== Custom success modal ===== -->
+<div class="modal-overlay" id="sentModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+    <p class="modal-msg" id="modalMsg">Your message has been sent.</p>
+    <button type="button" class="modal-close" id="modalClose">Close</button>
+  </div>
+</div>
+
 <script>
 /* ===== Work categories expand ===== */
 window.toggleCat = i => {
@@ -391,8 +407,19 @@ function route(){ show(location.hash.replace('#/','') || 'home'); }
 window.addEventListener('hashchange', route);
 route();
 
-/* ===== Contact form (Web3Forms) ===== */
+/* ===== Contact form (Web3Forms) + custom modal ===== */
 const form = document.getElementById('contactForm');
+const modal = document.getElementById('sentModal');
+const modalMsg = document.getElementById('modalMsg');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(msg){ modalMsg.textContent = msg; modal.hidden = false; }
+function closeModal(){ modal.hidden = true; }
+
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeModal(); });
+
 form.addEventListener('submit', async function(e){
   e.preventDefault();
   const formData = new FormData(form);
@@ -400,13 +427,13 @@ form.addEventListener('submit', async function(e){
     const res = await fetch(form.action, { method: form.method, body: formData });
     const result = await res.json();
     if (result.success) {
-      alert("Thank you! Your message has been sent.");
+      openModal("Your message has been sent.");
       form.reset();
     } else {
-      alert("Something went wrong, please try again.");
+      openModal("Something went wrong, please try again.");
     }
   } catch (err) {
-    alert("Something went wrong, please try again.");
+    openModal("Something went wrong, please try again.");
   }
 });
 </script>
